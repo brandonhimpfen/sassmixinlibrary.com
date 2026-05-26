@@ -1,0 +1,102 @@
+---
+layout: default
+title: Sass Mixin Library
+description: A simple, lightweight, yet powerful mixin library for Sass to save time and typing.
+---
+<header class="hero d-flex align-items-center text-white text-center">
+  <div class="container py-5">
+    <h1 class="display-4 fw-bold">Sass Mixin Library</h1>
+    <p class="lead mx-auto" style="max-width: 820px;">
+      Sass Mixin Library is a simple, lightweight, yet powerful mixin library for Sass. Save time, type less, and keep your code clean.
+    </p>
+    <a class="btn btn-light btn-lg mt-3" href="#usage">Get Started</a>
+  </div>
+</header>
+
+<section id="features" class="py-5">
+  <div class="container">
+    <h2 class="mb-4 text-center">Features</h2>
+    <ul class="list-group list-group-flush lead col-lg-8 mx-auto">
+      <li class="list-group-item">Simple to add to your project</li>
+      <li class="list-group-item">Adjust variables to your liking</li>
+      <li class="list-group-item">Save tons of time and typing</li>
+    </ul>
+  </div>
+</section>
+
+<section id="supported" class="py-5 bg-body-tertiary">
+  <div class="container">
+    <h2 class="mb-4 text-center">Supported Mixins</h2>
+    <div class="row">
+      <div class="col-lg-6">
+        <ul class="list-group list-group-flush">
+          <li class="list-group-item">Background gradients</li>
+          <li class="list-group-item">Background opacity</li>
+          <li class="list-group-item">BEM naming methodology</li>
+          <li class="list-group-item">Border / Border image / Border radius</li>
+          <li class="list-group-item">Breakpoints for responsive design</li>
+          <li class="list-group-item">Clearfix</li>
+        </ul>
+      </div>
+      <div class="col-lg-6">
+        <ul class="list-group list-group-flush">
+          <li class="list-group-item">Font face & font size (rem)</li>
+          <li class="list-group-item">Height & width size</li>
+          <li class="list-group-item">Margin & padding helpers</li>
+          <li class="list-group-item">Text shadow</li>
+          <li class="list-group-item">Vendor prefix helpers</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="usage" class="py-5">
+  <div class="container">
+    <h2 class="mb-3 text-center">How-to Use</h2>
+    <p class="lead text-center">Copy the <code>_mixins.scss</code> file and directory to your project, then add:</p>
+    <div class="bg-dark text-white rounded p-3 mb-4 col-lg-8 mx-auto">
+<pre class="mb-0"><code>@import "mixins";</code></pre>
+    </div>
+    <p class="text-center">Example implementations can be found in <code>test.scss</code>.</p>
+    <h3 class="h5 mt-4">Example Output</h3>
+    <pre><code>.clearfix {
+    @include clearfix;
+}</code></pre>
+    <pre><code>.clearfix {
+    *zoom: 1;
+}
+.clearfix:before, .clearfix:after {
+    content: " ";
+    display: table;
+}
+.clearfix:after {
+    clear: both;
+}</code></pre>
+  </div>
+</section>
+
+<section id="latest" class="py-5 bg-body-tertiary">
+  <div class="container">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 mb-4">
+      <div>
+        <h2 class="mb-2">Latest from the Blog</h2>
+        <p class="mb-0 text-secondary">Notes, examples, and practical Sass workflow guidance.</p>
+      </div>
+      <a class="btn btn-outline-dark" href="{{ '/blog/' | relative_url }}">View all posts</a>
+    </div>
+    <div class="row g-4">
+      {% for post in site.posts limit:3 %}
+      <div class="col-md-4">
+        <article class="card h-100 shadow-sm border-0 blog-card">
+          <div class="card-body">
+            <p class="small text-secondary mb-2">{{ post.date | date: "%B %-d, %Y" }}</p>
+            <h3 class="h5"><a href="{{ post.url | relative_url }}" class="stretched-link text-decoration-none text-dark">{{ post.title }}</a></h3>
+            <p class="mb-0 text-secondary">{{ post.description | default: post.excerpt | strip_html | truncate: 140 }}</p>
+          </div>
+        </article>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>

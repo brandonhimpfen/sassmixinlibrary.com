@@ -1,0 +1,19 @@
+---
+layout: page
+title: Blog
+description: Practical notes, examples, and workflow guidance for using Sass mixins in front-end projects.
+---
+<div class="row g-4">
+  {% for post in site.posts %}
+  <div class="col-12">
+    <article class="card shadow-sm border-0 blog-card">
+      <div class="card-body p-4">
+        <p class="small text-secondary mb-2">{{ post.date | date: "%B %-d, %Y" }}</p>
+        <h2 class="h4 mb-2"><a href="{{ post.url | relative_url }}" class="text-decoration-none text-dark">{{ post.title }}</a></h2>
+        <p class="mb-3 text-secondary">{{ post.description | default: post.excerpt | strip_html | truncate: 180 }}</p>
+        <a href="{{ post.url | relative_url }}">Read more</a>
+      </div>
+    </article>
+  </div>
+  {% endfor %}
+</div>

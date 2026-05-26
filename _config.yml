@@ -1,0 +1,33 @@
+title: Sass Mixin Library
+description: A simple, lightweight, yet powerful mixin library for Sass to save time and typing.
+url: "https://sassmixinlibrary.com"
+baseurl: ""
+timezone: America/Toronto
+permalink: /:title/
+
+author:
+  name: Brandon Himpfen
+
+collections:
+  posts:
+    output: true
+
+defaults:
+  - scope:
+      path: ""
+      type: "posts"
+    values:
+      layout: post
+
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - node_modules
+  - vendor
+  - README.md
+  - CHANGELOG.md
